@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG — Chat with your file</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ── SIDEBAR ─────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span>Chat File</span>
+      </div>
+
+      <!-- ── File Upload ── -->
+      <div class="section">
+        <label class="section-label">Document</label>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file-input" accept=".txt,.pdf" hidden />
+          <div class="dz-inner" id="dz-inner">
+            <span class="dz-icon">📄</span>
+            <span class="dz-text">Drop file or click</span>
+            <span class="dz-sub">TXT · PDF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chunk config-->
+      <div class="section">
+        <label class="section-label">Chunk config</label>
+        <div class="config-row">
+          <span class="cfg-label">Strategy</span>
+          <span class="cfg-value">Fixed-size</span>
+        </div>
+        <div class="config-row">
+          <span class="cfg-label">Chunk size</span>
+          <span class="cfg-value accent">500 chars</span>
+        </div>
+      </div>
+
+      <!-- File ingest button -->
+      <button class="index-btn" id="index-btn" disabled>
+        <span id="index-btn-text">Embed &amp; Index</span>
+      </button>
+
+      <!-- ── Divider ── -->
+      <div class="or-divider"><span>or</span></div>
+
+      <!-- ── DB ingest ── -->
+      <div class="section db-section">
+        <label class="section-label">
+          <span class="bonus-badge">BONUS</span>
+          From Database
+        </label>
+        <p class="section-desc">
+          Pull from <code>raw_documents</code> collection → chunk → embed →
+          index.
+        </p>
+        <button class="db-btn" id="db-btn">
+          <span id="db-btn-text">Index from MongoDB</span>
+        </button>
+      </div>
+
+      <!-- Indexed files list -->
+      <div class="section" id="files-section" hidden>
+        <label class="section-label">Indexed files</label>
+        <div id="files-list"></div>
+      </div>
+    </aside>
+
+    <!-- ── Chat ── -->
+    <main class="chat-area">
+      <div class="chat-header">
+        <span id="chat-title">No document loaded</span>
+        <span class="model-badge">MongoDB Atlas · text-embedding-3-small</span>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="empty-state" id="empty-state">
+          <div class="es-icon">⬡</div>
+          <p>
+            Upload a <strong>TXT / PDF</strong> and click
+            <strong>Embed &amp; Index</strong>,<br />
+            or use <strong>Index from MongoDB</strong> to pull from the
+            database.
+          </p>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="question"
+          placeholder="Ask something about your document…"
+          disabled
+        />
+        <button id="send-btn" disabled>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
